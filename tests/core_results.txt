@@ -1,0 +1,76 @@
+PASS 1 real inventory 136
+PASS 2 132 Cyrillic names
+PASS 3 all male names
+PASS 4 all female names
+PASS 5 player and six companions
+PASS 6 real TLK Russian name
+PASS 7 actual credits
+PASS 8 stale item token blocked
+PASS 9 quantity overflow blocked
+PASS 10 increase without baseitems blocked
+PASS 11 quest removal blocked
+PASS 12 quantity globalvars.res byte-for-byte vs Perl
+PASS 13 quantity partytable.res byte-for-byte vs Perl
+PASS 14 quantity savegame.sav byte-for-byte vs Perl
+PASS 15 quantity savenfo.res byte-for-byte vs Perl
+PASS 16 quantity screen.tga byte-for-byte vs Perl
+PASS 17 remove globalvars.res byte-for-byte vs Perl
+PASS 18 remove partytable.res byte-for-byte vs Perl
+PASS 19 remove savegame.sav byte-for-byte vs Perl
+PASS 20 remove savenfo.res byte-for-byte vs Perl
+PASS 21 remove screen.tga byte-for-byte vs Perl
+PASS 22 add globalvars.res byte-for-byte vs Perl
+PASS 23 add partytable.res byte-for-byte vs Perl
+PASS 24 add savegame.sav byte-for-byte vs Perl
+PASS 25 add savenfo.res byte-for-byte vs Perl
+PASS 26 add screen.tga byte-for-byte vs Perl
+PASS 27 embedded Russian new item
+PASS 28 broken override blocked
+PASS 29 swap player globalvars.res byte-for-byte vs Perl
+PASS 30 swap player partytable.res byte-for-byte vs Perl
+PASS 31 swap player savegame.sav byte-for-byte vs Perl
+PASS 32 swap player savenfo.res byte-for-byte vs Perl
+PASS 33 swap player screen.tga byte-for-byte vs Perl
+PASS 34 swap availnpc0 globalvars.res byte-for-byte vs Perl
+PASS 35 swap availnpc0 partytable.res byte-for-byte vs Perl
+PASS 36 swap availnpc0 savegame.sav byte-for-byte vs Perl
+PASS 37 swap availnpc0 savenfo.res byte-for-byte vs Perl
+PASS 38 swap availnpc0 screen.tga byte-for-byte vs Perl
+PASS 39 real nonstandard appearance.2da parsed
+PASS 40 all 45440 real 2DA cells match R5 and Python
+PASS 41 attribute overflow
+PASS 42 appearance out of range
+PASS 43 player level history guarded
+PASS 44 cross-caster guarded
+PASS 45 unencodable name guarded
+PASS 46 R5 batch globalvars.res byte-for-byte vs Perl
+PASS 47 R5 batch partytable.res byte-for-byte vs Perl
+PASS 48 R5 batch savegame.sav byte-for-byte vs Perl
+PASS 49 R5 batch savenfo.res byte-for-byte vs Perl
+PASS 50 R5 batch screen.tga byte-for-byte vs Perl
+PASS 51 CP1251 rename rereads
+PASS 52 new numbered slot
+PASS 53 published copy verified
+PASS 54 source slot not overwritten
+PASS 55 original backup globalvars.res
+PASS 56 original backup partytable.res
+PASS 57 original backup savegame.sav
+PASS 58 original backup savenfo.res
+PASS 59 original backup screen.tga
+PASS 60 ZIP contains five verified members
+PASS 61 source changed; publication blocked
+PASS 62 no extra slot on failure
+PASS 63 changed active resource blocked
+PASS 64 OBB KEY/BIF and override 9 UTI
+PASS 65 current loose TLK priority
+PASS 66 external override priority
+PASS 67 stored BIF UTI reads
+PASS 68 corrupt override never falls back
+PASS 69 modded baseitems from files
+PASS 70 OBB cache cleaned
+PASS 71 original globalvars.res unchanged
+PASS 72 original savegame.sav unchanged
+PASS 73 original screen.tga unchanged
+PASS 74 original partytable.res unchanged
+PASS 75 original savenfo.res unchanged
+TOTAL 75
