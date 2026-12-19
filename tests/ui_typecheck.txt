@@ -1,4 +1,0 @@
-Synthetic API stub Java type check ONLY; not an Android SDK build.
-warning: [options] system modules path not set in conjunction with -source 17
-1 warning
-PASS: Java source type check using local synthetic stubs.
