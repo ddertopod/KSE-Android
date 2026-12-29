@@ -1,1 +1,56 @@
-
+name: Build KSE Android Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    # Sign only the maintainer's main branch; never sign pull request code.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Extract R15 source archive
+        run: unzip -o KSE_Android_R15_app_source.zip -d project
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check Android SDK
+        run: |
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Build, sign and verify release
+        working-directory: project
+        shell: bash
+        env:
+          KSE_RELEASE_KEYSTORE_BASE64: ${{ secrets.KSE_RELEASE_KEYSTORE_BASE64 }}
+          KSE_RELEASE_PASSWORD: ${{ secrets.KSE_RELEASE_PASSWORD }}
+          KSE_RELEASE_CERT_SHA256: ${{ vars.KSE_RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          : "${KSE_RELEASE_KEYSTORE_BASE64:?Create repository secret KSE_RELEASE_KEYSTORE_BASE64.}"
+          : "${KSE_RELEASE_PASSWORD:?Create repository secret KSE_RELEASE_PASSWORD.}"
+          : "${KSE_RELEASE_CERT_SHA256:?Create repository variable KSE_RELEASE_CERT_SHA256.}"
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/kse-sign-XXXXXXXX.p12")"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KSE_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset KSE_RELEASE_KEYSTORE_BASE64
+          export KSE_RELEASE_KEYSTORE="$keystore"
+          bash build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KSE-Android-1.0.2-release
+          path: |
+            project/dist/KSE-Android-1.0.2.apk
+            project/dist/KSE-Android-1.0.2.apk.sha256
+            project/dist/KSE-Android-1.0.2.apk.certificate.txt
+          if-no-files-found: error
