@@ -12,12 +12,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Extract R15 source archive
-        run: unzip -o KSE_Android_R15_app_source.zip -d project
+      - name: Extract R16 source archive
+        run: unzip -o KSE_Android_R16_app_source.zip -d project
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+      - name: Test global variables
+        working-directory: project
+        run: bash tests/run_globals.sh
       - name: Check Android SDK
         run: |
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
@@ -48,9 +51,9 @@ jobs:
           bash build.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: KSE-Android-1.0.2-release
+          name: KSE-Android-1.0.3-release
           path: |
-            project/dist/KSE-Android-1.0.2.apk
-            project/dist/KSE-Android-1.0.2.apk.sha256
-            project/dist/KSE-Android-1.0.2.apk.certificate.txt
+            project/dist/KSE-Android-1.0.3.apk
+            project/dist/KSE-Android-1.0.3.apk.sha256
+            project/dist/KSE-Android-1.0.3.apk.certificate.txt
           if-no-files-found: error
