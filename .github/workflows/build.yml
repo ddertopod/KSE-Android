@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Extract R16 source archive
-        run: unzip -o KSE_Android_R16_app_source.zip -d project
+      - name: Extract R17 source archive
+        run: unzip -o KSE_Android_R17_app_source.zip -d project
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -51,9 +51,9 @@ jobs:
           bash build.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: KSE-Android-1.0.3-release
+          name: KSE-Android-1.0.4-release
           path: |
-            project/dist/KSE-Android-1.0.3.apk
-            project/dist/KSE-Android-1.0.3.apk.sha256
-            project/dist/KSE-Android-1.0.3.apk.certificate.txt
+            project/dist/KSE-Android-1.0.4.apk
+            project/dist/KSE-Android-1.0.4.apk.sha256
+            project/dist/KSE-Android-1.0.4.apk.certificate.txt
           if-no-files-found: error
